@@ -1,0 +1,31 @@
+# app.py
+from flask import Flask, render_template, request, jsonify
+import os
+from ai_integration import generate_design, get_decor_suggestions, get_product_recommendations
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/design', methods=['POST'])
+def design():
+    user_input = request.get_json()
+    design = generate_design(user_input)
+    return jsonify(design)
+
+@app.route('/decor_suggestions', methods=['POST'])
+def decor_suggestions():
+    user_input = request.get_json()
+    suggestions = get_decor_suggestions(user_input)
+    return jsonify(suggestions)
+
+@app.route('/product_recommendations', methods=['POST'])
+def product_recommendations():
+    user_input = request.get_json()
+    recommendations = get_product_recommendations(user_input)
+    return jsonify(recommendations)
+
+if __name__ == '__main__':
+    app.run(debug=True)
