@@ -1,0 +1,35 @@
+<form id="picture-form" enctype="multipart/form-data">
+    <label>Upload Room Picture:</label>
+    <input type="file" id="room-picture" name="room-picture" accept="image/*"><br><br>
+    <button type="submit">Upload Picture</button>
+</form>
+<div id="uploaded-pictures"></div>
+
+<script>
+document.getElementById('picture-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fileInput = document.getElementById('room-picture');
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+    fetch('/upload_room_picture', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.url){
+            const img = document.createElement('img');
+            img.src = data.url;
+            img.style.maxWidth = '300px';
+            img.style.margin = '10px';
+            document.getElementById('uploaded-pictures').appendChild(img);
+        } else {
+            alert(data.error || 'Upload failed');
+        }
+    })
+    .catch(error => {
+        alert('Error uploading image.');
+        console.error(error);
+    });
+});
+</script>
